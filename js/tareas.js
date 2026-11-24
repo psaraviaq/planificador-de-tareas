@@ -1,4 +1,6 @@
-import { guardarTarea } from "./almacenamiento.js";
+import { guardarTarea, obtenerTareas } from "./almacenamiento.js";
+
+document.addEventListener("DOMContentLoaded", () => renderizarTareas());
 
 document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -12,6 +14,7 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   guardarTarea({ id, titulo, descripcion, categoria, fecha });
 
   limpiarCampos();
+  renderizarTareas();
 });
 
 function validarCampos() {
@@ -31,4 +34,9 @@ function limpiarCampos() {
   document.getElementById("tarea-descripcion").value = "";
   document.getElementById("tarea-categoria").value = "";
   document.getElementById("tarea-fecha").value = "";
+}
+
+function renderizarTareas() {
+  const tareas = obtenerTareas();
+  document.getElementById("resumen-tareas").textContent = `${tareas.length} tareas`;
 }

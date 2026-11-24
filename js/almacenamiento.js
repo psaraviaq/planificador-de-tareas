@@ -4,4 +4,8 @@ function guardarTarea(tarea) {
   localStorage.setItem("tareas", JSON.stringify(tareas));
 }
 
-export { guardarTarea };
+function obtenerTareas() {
+  return JSON.parse(localStorage.getItem("tareas")) || [];
+}
+
+export { guardarTarea, obtenerTareas };
