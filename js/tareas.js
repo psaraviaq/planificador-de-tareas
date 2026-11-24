@@ -10,6 +10,8 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   const categoria = document.getElementById("tarea-categoria").value;
   const fecha = document.getElementById("tarea-fecha").value;
   guardarTarea({ id, titulo, descripcion, categoria, fecha });
+
+  limpiarCampos();
 });
 
 function validarCampos() {
@@ -22,4 +24,11 @@ function validarCampos() {
   campoFecha.classList.toggle("is-invalid", !esFechaValida);
 
   return esTituloValido && esFechaValida;
+}
+
+function limpiarCampos() {
+  document.getElementById("tarea-titulo").value = "";
+  document.getElementById("tarea-descripcion").value = "";
+  document.getElementById("tarea-categoria").value = "";
+  document.getElementById("tarea-fecha").value = "";
 }
