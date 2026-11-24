@@ -11,8 +11,8 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   const descripcion = document.getElementById("tarea-descripcion").value;
   const categoria = document.getElementById("tarea-categoria").value;
   const fecha = document.getElementById("tarea-fecha").value;
-  const estado = "pendiente";
-  guardarTarea({ id, titulo, descripcion, categoria, fecha, estado });
+  const completada = false;
+  guardarTarea({ id, titulo, descripcion, categoria, fecha, completada });
 
   limpiarCampos();
   renderizarTareas();
