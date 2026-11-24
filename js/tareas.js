@@ -37,7 +37,14 @@ function limpiarCampos() {
   document.getElementById("tarea-fecha").value = "";
 }
 
-function renderizarTareas() {
+async function renderizarTareas() {
   const tareas = obtenerTareas();
-  document.getElementById("resumen-tareas").textContent = `${tareas.length} tareas`;
+
+  if (tareas.length === 0) {
+    document.getElementById("contenedor-tareas").innerHTML = await (await fetch("../components/sin-tareas.html")).text();
+    document.getElementById("resumen-tareas").textContent = "0 tareas";
+  } else {
+    document.getElementById("contenedor-tareas").innerHTML = "";
+    document.getElementById("resumen-tareas").textContent = `${tareas.length} tareas`;
+  }
 }
