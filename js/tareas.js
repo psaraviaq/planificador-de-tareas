@@ -7,10 +7,10 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   if (!validarCampos()) return;
 
   const id = crypto.randomUUID();
-  const titulo = document.getElementById("tarea-titulo").value;
-  const descripcion = document.getElementById("tarea-descripcion").value;
-  const categoria = document.getElementById("tarea-categoria").value;
-  const fecha = document.getElementById("tarea-fecha").value;
+  const titulo = document.getElementById("form-titulo").value;
+  const descripcion = document.getElementById("form-descripcion").value;
+  const categoria = document.getElementById("form-categoria").value;
+  const fecha = document.getElementById("form-fecha").value;
   const completada = false;
   guardarTarea({ id, titulo, descripcion, categoria, fecha, completada });
 
@@ -19,8 +19,8 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
 });
 
 function validarCampos() {
-  const campoTitulo = document.getElementById("tarea-titulo");
-  const campoFecha = document.getElementById("tarea-fecha");
+  const campoTitulo = document.getElementById("form-titulo");
+  const campoFecha = document.getElementById("form-fecha");
 
   const esTituloValido = campoTitulo.value !== "";
   campoTitulo.classList.toggle("is-invalid", !esTituloValido);
@@ -31,10 +31,10 @@ function validarCampos() {
 }
 
 function limpiarCampos() {
-  document.getElementById("tarea-titulo").value = "";
-  document.getElementById("tarea-descripcion").value = "";
-  document.getElementById("tarea-categoria").value = "";
-  document.getElementById("tarea-fecha").value = "";
+  document.getElementById("form-titulo").value = "";
+  document.getElementById("form-descripcion").value = "";
+  document.getElementById("form-categoria").value = "";
+  document.getElementById("form-fecha").value = "";
 }
 
 async function renderizarTareas() {
