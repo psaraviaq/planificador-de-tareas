@@ -1,6 +1,9 @@
 import { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId } from "./almacenamiento.js";
 
-document.addEventListener("DOMContentLoaded", () => renderizarTareas());
+document.addEventListener("DOMContentLoaded", () => {
+  cargarSeccionesPagina();
+  renderizarTareas();
+});
 
 document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -72,4 +75,9 @@ function asignarDatosTarea(contenedor, tarea) {
     eliminarTarea(tarea.id);
     renderizarTareas();
   });
+}
+
+async function cargarSeccionesPagina() {
+  const header = await (await fetch("../components/header.html")).text();
+  document.querySelector("main").insertAdjacentHTML("beforebegin", header);
 }
