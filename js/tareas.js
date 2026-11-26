@@ -1,4 +1,4 @@
-import { obtenerTareas, guardarTarea, editarTarea, guardarTareaId } from "./almacenamiento.js";
+import { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId } from "./almacenamiento.js";
 
 document.addEventListener("DOMContentLoaded", () => renderizarTareas());
 
@@ -68,4 +68,8 @@ function asignarDatosTarea(contenedor, tarea) {
   });
 
   contenedor.querySelector(".tarea-editar").addEventListener("click", (e) => guardarTareaId(tarea.id));
+  contenedor.querySelector(".tarea-eliminar").addEventListener("click", (e) => {
+    eliminarTarea(tarea.id);
+    renderizarTareas();
+  });
 }
