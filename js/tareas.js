@@ -1,4 +1,4 @@
-import { guardarTarea, obtenerTareas } from "./almacenamiento.js";
+import { obtenerTareas, guardarTarea, editarTarea } from "./almacenamiento.js";
 
 document.addEventListener("DOMContentLoaded", () => renderizarTareas());
 
@@ -56,6 +56,14 @@ async function renderizarTareas() {
 function asignarDatosTarea(contenedor, tarea) {
   contenedor.querySelector(".tarea-titulo").textContent = tarea.titulo;
   contenedor.querySelector(".tarea-categoria").textContent = tarea.categoria;
+
   const fecha = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short" }).format(new Date(tarea.fecha));
   contenedor.querySelector(".tarea-fecha").textContent = fecha;
+
+  const checkbox = contenedor.querySelector(".tarea-completada");
+  checkbox.checked = tarea.completada;
+  checkbox.addEventListener("change", (e) => {
+    tarea.completada = e.currentTarget.checked;
+    editarTarea(tarea);
+  });
 }

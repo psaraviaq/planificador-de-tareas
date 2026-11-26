@@ -1,11 +1,20 @@
-function guardarTarea(tarea) {
-  const tareas = JSON.parse(localStorage.getItem("tareas")) || [];
-  tareas.push(tarea);
-  localStorage.setItem("tareas", JSON.stringify(tareas));
-}
-
 function obtenerTareas() {
   return JSON.parse(localStorage.getItem("tareas")) || [];
 }
 
-export { guardarTarea, obtenerTareas };
+function guardarTarea(tarea) {
+  const tareas = obtenerTareas();
+  tareas.push(tarea);
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+function editarTarea(tarea) {
+  const tareas = obtenerTareas();
+  const indice = tareas.findIndex((e) => e.id === tarea.id);
+
+  if (indice === -1) return;
+  tareas[indice] = tarea;
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+export { obtenerTareas, guardarTarea, editarTarea };
