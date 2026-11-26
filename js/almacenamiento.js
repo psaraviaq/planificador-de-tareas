@@ -17,4 +17,6 @@ function editarTarea(tarea) {
   localStorage.setItem("tareas", JSON.stringify(tareas));
 }
 
-export { obtenerTareas, guardarTarea, editarTarea };
+const guardarTareaId = (id) => localStorage.setItem("tareaId", id);
+
+export { obtenerTareas, guardarTarea, editarTarea, guardarTareaId };

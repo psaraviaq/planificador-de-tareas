@@ -1,4 +1,4 @@
-import { obtenerTareas, guardarTarea, editarTarea } from "./almacenamiento.js";
+import { obtenerTareas, guardarTarea, editarTarea, guardarTareaId } from "./almacenamiento.js";
 
 document.addEventListener("DOMContentLoaded", () => renderizarTareas());
 
@@ -66,4 +66,6 @@ function asignarDatosTarea(contenedor, tarea) {
     tarea.completada = e.currentTarget.checked;
     editarTarea(tarea);
   });
+
+  contenedor.querySelector(".tarea-editar").addEventListener("click", (e) => guardarTareaId(tarea.id));
 }
