@@ -48,13 +48,14 @@ async function renderizarTareas() {
   } else {
     const plantillaTarea = await (await fetch("../components/tarjeta-tarea.html")).text();
     contenedorTareas.innerHTML = plantillaTarea.repeat(tareas.length);
-
-    contenedorTareas.querySelectorAll("article").forEach((e, i) => {
-      e.querySelector(".tarea-titulo").textContent = tareas[i].titulo;
-      e.querySelector(".tarea-categoria").textContent = tareas[i].categoria;
-      const fecha = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short" }).format(new Date(tareas[i].fecha));
-      e.querySelector(".tarea-fecha").textContent = fecha;
-    });
+    contenedorTareas.querySelectorAll("article").forEach((e, i) => asignarDatosTarea(e, tareas[i]));
     resumenTareas.textContent = `${tareas.length} tareas`;
   }
+}
+
+function asignarDatosTarea(contenedor, tarea) {
+  contenedor.querySelector(".tarea-titulo").textContent = tarea.titulo;
+  contenedor.querySelector(".tarea-categoria").textContent = tarea.categoria;
+  const fecha = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short" }).format(new Date(tarea.fecha));
+  contenedor.querySelector(".tarea-fecha").textContent = fecha;
 }
