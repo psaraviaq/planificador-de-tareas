@@ -10,7 +10,7 @@ document.getElementById("form-nueva-tarea").addEventListener("submit", (e) => {
   const titulo = document.getElementById("form-titulo").value;
   const descripcion = document.getElementById("form-descripcion").value;
   const categoria = document.getElementById("form-categoria").value;
-  const fecha = document.getElementById("form-fecha").value;
+  const fecha = document.getElementById("form-fecha").value.replaceAll("-", "/");
   const completada = false;
   guardarTarea({ id, titulo, descripcion, categoria, fecha, completada });
 
@@ -38,13 +38,23 @@ function limpiarCampos() {
 }
 
 async function renderizarTareas() {
+  const contenedorTareas = document.getElementById("contenedor-tareas");
+  const resumenTareas = document.getElementById("resumen-tareas");
   const tareas = obtenerTareas();
 
   if (tareas.length === 0) {
-    document.getElementById("contenedor-tareas").innerHTML = await (await fetch("../components/sin-tareas.html")).text();
-    document.getElementById("resumen-tareas").textContent = "0 tareas";
+    contenedorTareas.innerHTML = await (await fetch("../components/sin-tareas.html")).text();
+    resumenTareas.textContent = "0 tareas";
   } else {
-    document.getElementById("contenedor-tareas").innerHTML = "";
-    document.getElementById("resumen-tareas").textContent = `${tareas.length} tareas`;
+    const plantillaTarea = await (await fetch("../components/tarjeta-tarea.html")).text();
+    contenedorTareas.innerHTML = plantillaTarea.repeat(tareas.length);
+
+    contenedorTareas.querySelectorAll("article").forEach((e, i) => {
+      e.querySelector(".tarea-titulo").textContent = tareas[i].titulo;
+      e.querySelector(".tarea-categoria").textContent = tareas[i].categoria;
+      const fecha = new Intl.DateTimeFormat("es-PE", { day: "numeric", month: "short" }).format(new Date(tareas[i].fecha));
+      e.querySelector(".tarea-fecha").textContent = fecha;
+    });
+    resumenTareas.textContent = `${tareas.length} tareas`;
   }
 }
