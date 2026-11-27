@@ -28,7 +28,8 @@
         <form id="form-editar-tarea" class="d-flex flex-column gap-3">
           <div>
             <label for="editar-titulo" class="form-label small fw-medium text-secondary mb-1">Tarea</label>
-            <input type="text" class="form-control" id="editar-titulo" required />
+            <input type="text" class="form-control" id="editar-titulo" />
+            <div class="invalid-feedback">El título es obligatorio.</div>
           </div>
           <div>
             <label for="editar-descripcion" class="form-label small fw-medium text-secondary mb-1">Descripción (opcional)</label>
@@ -37,6 +38,7 @@
           <div>
             <label for="editar-fecha" class="form-label small fw-medium text-secondary mb-1">Fecha de entrega</label>
             <input type="date" class="form-control" id="editar-fecha" />
+            <div class="invalid-feedback">Selecciona una fecha de entrega.</div>
           </div>
           <div>
             <label for="editar-categoria" class="form-label small fw-medium text-secondary mb-1">Categoría (opcional)</label>

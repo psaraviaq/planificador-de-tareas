@@ -16,8 +16,9 @@ function llenarForm() {
 
 document.getElementById("form-editar-tarea").addEventListener("submit", (e) => {
   e.preventDefault();
-  const tarea = obtenerTareaActual();
+  if (!validarCampos()) return;
 
+  const tarea = obtenerTareaActual();
   tarea.titulo = document.getElementById("editar-titulo").value;
   tarea.descripcion = document.getElementById("editar-descripcion").value;
   tarea.fecha = document.getElementById("editar-fecha").value.replaceAll("-", "/");
@@ -26,3 +27,15 @@ document.getElementById("form-editar-tarea").addEventListener("submit", (e) => {
   editarTarea(tarea);
   window.location.href = "../index.html";
 });
+
+function validarCampos() {
+  const campoTitulo = document.getElementById("editar-titulo");
+  const campoFecha = document.getElementById("editar-fecha");
+
+  const esTituloValido = campoTitulo.value !== "";
+  campoTitulo.classList.toggle("is-invalid", !esTituloValido);
+  const esFechaValida = campoFecha.value !== "";
+  campoFecha.classList.toggle("is-invalid", !esFechaValida);
+
+  return esTituloValido && esFechaValida;
+}
