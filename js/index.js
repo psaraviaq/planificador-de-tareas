@@ -1,5 +1,6 @@
-import { guardarTarea } from "./almacenamiento.js";
+import { cargarSeccionesPagina } from "./componentes.js";
 import { renderizarTareas } from "./lista.js";
+import { guardarTarea } from "./almacenamiento.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   cargarSeccionesPagina();
@@ -39,9 +40,4 @@ function limpiarCampos() {
   document.getElementById("form-descripcion").value = "";
   document.getElementById("form-categoria").value = "";
   document.getElementById("form-fecha").value = "";
-}
-
-async function cargarSeccionesPagina() {
-  const header = await (await fetch("../components/header.html")).text();
-  document.querySelector("main").insertAdjacentHTML("beforebegin", header);
 }
