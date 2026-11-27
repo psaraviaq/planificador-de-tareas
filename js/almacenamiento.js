@@ -27,6 +27,13 @@ function eliminarTarea(id) {
   guardarTareas(tareas);
 }
 
+const obtenerTareaId = () => localStorage.getItem("tareaId");
 const guardarTareaId = (id) => localStorage.setItem("tareaId", id);
 
-export { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId };
+function obtenerTareaActual() {
+  const id = obtenerTareaId();
+  const tareas = obtenerTareas();
+  return tareas.find((t) => t.id === id) || {};
+}
+
+export { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId, obtenerTareaActual };

@@ -28,21 +28,21 @@
         <form id="form-editar-tarea" class="d-flex flex-column gap-3">
           <div>
             <label for="editar-titulo" class="form-label small fw-medium text-secondary mb-1">Tarea</label>
-            <input type="text" class="form-control" id="editar-titulo" value="Preparar entrega de React" required />
+            <input type="text" class="form-control" id="editar-titulo" required />
           </div>
           <div>
             <label for="editar-descripcion" class="form-label small fw-medium text-secondary mb-1">Descripción (opcional)</label>
-            <textarea class="form-control" id="editar-descripcion" rows="3" placeholder="Añade una descripción…"></textarea>
+            <textarea class="form-control" id="editar-descripcion" rows="3"></textarea>
           </div>
           <div>
             <label for="editar-fecha" class="form-label small fw-medium text-secondary mb-1">Fecha de entrega</label>
-            <input type="date" class="form-control" id="editar-fecha" value="2026-11-20" />
+            <input type="date" class="form-control" id="editar-fecha" />
           </div>
           <div>
             <label for="editar-categoria" class="form-label small fw-medium text-secondary mb-1">Categoría (opcional)</label>
             <select class="form-select" id="editar-categoria">
-              <option value="">Sin categoría</option>
-              <option value="Estudio" selected>Estudio</option>
+              <option value="" selected>Sin categoría</option>
+              <option value="Estudio">Estudio</option>
               <option value="Personal">Personal</option>
               <option value="Trabajo">Trabajo</option>
             </select>
