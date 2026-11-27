@@ -1,4 +1,4 @@
-import { obtenerTareaActual } from "./almacenamiento.js";
+import { editarTarea, obtenerTareaActual } from "./almacenamiento.js";
 import { cargarSeccionesPagina } from "./componentes.js";
 
 document.addEventListener("DOMContentLoaded", (e) => {
@@ -13,3 +13,16 @@ function llenarForm() {
   document.getElementById("editar-fecha").value = tarea.fecha.replaceAll("/", "-");
   document.getElementById("editar-categoria").value = tarea.categoria;
 }
+
+document.getElementById("form-editar-tarea").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const tarea = obtenerTareaActual();
+
+  tarea.titulo = document.getElementById("editar-titulo").value;
+  tarea.descripcion = document.getElementById("editar-descripcion").value;
+  tarea.fecha = document.getElementById("editar-fecha").value.replaceAll("-", "/");
+  tarea.categoria = document.getElementById("editar-categoria").value;
+
+  editarTarea(tarea);
+  window.location.href = "../index.html";
+});
