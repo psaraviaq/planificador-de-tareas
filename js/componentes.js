@@ -1,5 +1,7 @@
 async function cargarSeccionesPagina() {
-  const header = await (await fetch("../components/header.html")).text();
+  const headerUrl = new URL("../components/header.html", import.meta.url);
+  const header = await (await fetch(headerUrl)).text();
+
   document.querySelector("main").insertAdjacentHTML("beforebegin", header);
 }
 

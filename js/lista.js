@@ -6,10 +6,14 @@ async function renderizarTareas() {
   const tareas = obtenerTareas();
 
   if (tareas.length === 0) {
-    contenedorTareas.innerHTML = await (await fetch("../components/sin-tareas.html")).text();
+    const sinTareasUrl = new URL("../components/sin-tareas.html", import.meta.url);
+    contenedorTareas.innerHTML = await (await fetch(sinTareasUrl)).text();
+
     resumenTareas.textContent = "0 tareas";
   } else {
-    const plantillaTarea = await (await fetch("../components/tarjeta-tarea.html")).text();
+    const tarjetaTareaUrl = new URL("../components/tarjeta-tarea.html", import.meta.url);
+    const plantillaTarea = await (await fetch(tarjetaTareaUrl)).text();
+
     contenedorTareas.innerHTML = plantillaTarea.repeat(tareas.length);
     contenedorTareas.querySelectorAll("article").forEach((e, i) => asignarDatosTarea(e, tareas[i]));
     resumenTareas.textContent = `${tareas.length} tareas`;
