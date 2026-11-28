@@ -33,6 +33,7 @@ function asignarDatosTarea(contenedor, tarea) {
   checkbox.addEventListener("change", (e) => {
     tarea.completada = e.currentTarget.checked;
     editarTarea(tarea);
+    renderizarTareas();
   });
 
   contenedor.querySelector(".tarea-editar").addEventListener("click", (e) => guardarTareaId(tarea.id));

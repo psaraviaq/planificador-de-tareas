@@ -1,12 +1,11 @@
-import { guardarFiltro, obtenerFiltro } from "./almacenamiento.js";
 import { renderizarTareas } from "./lista.js";
 
-function filtrarTareas(tareas) {
-  const filtro = obtenerFiltro();
+let filtroActual = "todas";
 
-  if (filtro === "pendientes") {
+function filtrarTareas(tareas) {
+  if (filtroActual === "pendientes") {
     tareas = tareas.filter((t) => !t.completada);
-  } else if (filtro === "completadas") {
+  } else if (filtroActual === "completadas") {
     tareas = tareas.filter((t) => t.completada);
   }
 
@@ -14,17 +13,17 @@ function filtrarTareas(tareas) {
 }
 
 document.getElementById("tab-todas").addEventListener("click", (e) => {
-  guardarFiltro("todas");
+  filtroActual = "todas";
   renderizarTareas();
 });
 
 document.getElementById("tab-pendientes").addEventListener("click", (e) => {
-  guardarFiltro("pendientes");
+  filtroActual = "pendientes";
   renderizarTareas();
 });
 
 document.getElementById("tab-completadas").addEventListener("click", (e) => {
-  guardarFiltro("completadas");
+  filtroActual = "completadas";
   renderizarTareas();
 });
 

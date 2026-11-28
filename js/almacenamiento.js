@@ -36,12 +36,4 @@ function obtenerTareaActual() {
   return tareas.find((t) => t.id === id) || {};
 }
 
-function obtenerFiltro() {
-  return sessionStorage.getItem("filtro") || "todas";
-}
-
-function guardarFiltro(filtro) {
-  return sessionStorage.setItem("filtro", filtro);
-}
-
-export { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId, obtenerTareaActual, obtenerFiltro, guardarFiltro };
+export { obtenerTareas, guardarTarea, editarTarea, eliminarTarea, guardarTareaId, obtenerTareaActual };
