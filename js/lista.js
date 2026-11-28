@@ -1,9 +1,10 @@
 import { obtenerTareas, editarTarea, eliminarTarea, guardarTareaId } from "./almacenamiento.js";
+import { filtrarTareas } from "./filtrado.js";
 
 async function renderizarTareas() {
   const contenedorTareas = document.getElementById("contenedor-tareas");
   const resumenTareas = document.getElementById("resumen-tareas");
-  const tareas = obtenerTareas();
+  const tareas = filtrarTareas(obtenerTareas());
 
   if (tareas.length === 0) {
     const sinTareasUrl = new URL("../components/sin-tareas.html", import.meta.url);
